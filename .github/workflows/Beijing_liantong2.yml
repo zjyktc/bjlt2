@@ -54,9 +54,9 @@ jobs:
       # ==========【修复：生成到ip文件夹，python脚本才能读到】==========
       - name: 临时生成北京联通IP段配置文件(来自Secret，不存入仓库)
         env:
-          BJLT1_IP_CONTENT: ${{ secrets.BJLT1_IP_CONFIG }}
+          BJLT2_IP_CONTENT: ${{ secrets.BJLT2_IP_CONFIG }}
         run: |
-          printf "%s" "$BJLT1_IP_CONTENT" > ip/Beijing_liantong2_ip_config.txt
+          printf "%s" "$BJLT2_IP_CONTENT" > ip/Beijing_liantong2_ip_config.txt
           echo "====调试1：检查文件是否存在===="
           ls -la ip/Beijing_liantong2_ip_config.txt
           echo "====调试2：统计文件行数===="
@@ -65,10 +65,10 @@ jobs:
       # ========== 生成频道模板文件到 template/ 目录【新增】==========
       - name: 临时生成北京频道模板(Secret保存，不进仓库)
         env:
-          BJLT1_TPL_CONTENT: ${{ secrets.BJLT1_TPL_CONFIG }}
+          BJLT2_TPL_CONTENT: ${{ secrets.BJLT2_TPL_CONFIG }}
         run: |
           mkdir -p template
-          printf "%s" "$BJLT1_TPL_CONTENT" > template/template_Beijing_liantong2.txt
+          printf "%s" "$BJLT2_TPL_CONTENT" > template/template_Beijing_liantong2.txt
           echo "====检查模板文件===="
           ls -la template/
           wc -l template/template_Beijing_liantong2.txt

@@ -9,7 +9,7 @@ SPEED_RETRY=0           # 测速curl失败重试次数（0=关闭，1=重试1次
 CITY_TOP_COUNT=300       # 单个城市结果保留前N条
 MERGE_TOP_COUNT=500     # 合并全部城市后保留前N条
 SAVE_LOG=1              # 1=保存日志，0=关闭日志保存
-MIN_SPEED_KB=30         # >=30k 才保留写入zubo.txt，B单位全部丢弃
+MIN_SPEED_KB=50         # >=50k 才保留写入zubo.txt，B单位全部丢弃
 
 # ====================== 日志脱敏开关 ======================
 # True  = 控制台和日志文件显示完整 IP、域名、端口
@@ -133,7 +133,7 @@ mkdir -p ip txt template
 # ========= 多城市配置，自行修改stream组播地址 =========
 case $city_choice in
     1)
-        city="Beijing_liantong1"
+        city="Beijing_liantong2"
         stream="rtp/239.3.1.250:8001"
         ;;
     2)
